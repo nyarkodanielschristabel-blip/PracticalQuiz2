@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Solar System – A-Frame with Moon</title>
+  <script src="script/aframe.min.js"></script>
+  <style>
+    body { margin: 0; }
+  </style>
+</head>
+
+<body>
+<a-scene background="color: #000">
+
+  <!-- Assets -->
+  <a-assets>
+    <img id="stars" src="texture/2k_stars.jpg">
+    <img id="sunTex" src="texture/2k_sun.jpg">
+    <img id="mercuryTex" src="texture/2k_mercury.jpg">
+    <img id="venusTex" src="texture/2k_venus_surface.jpg">
+    <img id="earthTex" src="texture/2k_earth_daymap.jpg">
+    <img id="marsTex" src="texture/2k_mars.jpg">
+    <img id="jupiterTex" src="texture/2k_jupiter.jpg">
+    <img id="saturnTex" src="texture/2k_saturn.jpg">
+    <img id="uranusTex" src="texture/2k_uranus.jpg">
+    <img id="neptuneTex" src="texture/2k_neptune.jpg">
+  </a-assets>
+
+  <!-- Background -->
+  <a-sky src="#stars"></a-sky>
+
+  <!-- Sun -->
+  <a-sphere radius="2" src="#sunTex"
+    animation="property: rotation; to: 0 360 0; loop: true; dur: 60000">
+  </a-sphere>
+
+  <!-- Orbit Circles (thin) -->
+  <a-ring radius-inner="2.79" radius-outer="2.81" rotation="90 0 0"
+    segments-theta="128"
+    material="color:#b6c7ff; opacity:0.6; shader:flat; side:double"></a-ring>
+  <a-ring radius-inner="3.99" radius-outer="4.01" rotation="90 0 0"
+    segments-theta="128"
+    material="color:#b6c7ff; opacity:0.6; shader:flat; side:double"></a-ring>
+  <a-ring radius-inner="5.49" radius-outer="5.51" rotation="90 0 0"
+    segments-theta="128"
+    material="color:#b6c7ff; opacity:0.6; shader:flat; side:double"></a-ring>
+  <a-ring radius-inner="6.99" radius-outer="7.01" rotation="90 0 0"
+    segments-theta="128"
+    material="color:#b6c7ff; opacity:0.6; shader:flat; side:double"></a-ring>
+  <a-ring radius-inner="9.49" radius-outer="9.51" rotation="90 0 0"
+    segments-theta="128"
+    material="color:#b6c7ff; opacity:0.6; shader:flat; side:double"></a-ring>
+  <a-ring radius-inner="11.99" radius-outer="12.01" rotation="90 0 0"
+    segments-theta="128"
+    material="color:#b6c7ff; opacity:0.6; shader:flat; side:double"></a-ring>
+  <a-ring radius-inner="14.49" radius-outer="14.51" rotation="90 0 0"
+    segments-theta="128"
+    material="color:#b6c7ff; opacity:0.6; shader:flat; side:double"></a-ring>
+  <a-ring radius-inner="16.99" radius-outer="17.01" rotation="90 0 0"
+    segments-theta="128"
+    material="color:#b6c7ff; opacity:0.6; shader:flat; side:double"></a-ring>
+
+  <!-- Mercury -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 4000; easing: linear">
+    <a-entity position="2.8 0 0">
+      <a-sphere radius="0.25" src="#mercuryTex"></a-sphere>
+      <a-text value="Mercury" position="0 0.6 0" align="center"
+        color="#fff" look-at="#cam"></a-text>
+    </a-entity>
+  </a-entity>
+
+  <!-- Venus -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear">
+    <a-entity position="4 0 0">
+      <a-sphere radius="0.35" src="#venusTex"></a-sphere>
+      <a-text value="Venus" position="0 0.7 0" align="center"
+        color="#fff" look-at="#cam"></a-text>
+    </a-entity>
+  </a-entity>
+
+  <!-- Earth with orbiting Moon -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 8000; easing: linear">
+    <a-entity position="5.5 0 0">
+      <a-sphere radius="0.4" src="#earthTex"></a-sphere>
+      <a-text value="Earth" position="0 0.75 0" align="center"
+        color="#fff" look-at="#cam"></a-text>
+
+      <!-- Moon orbiting Earth -->
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 2000; easing: linear">
+        <a-sphere radius="0.1" color="#ccc" position="0.6 0 0"></a-sphere>
+      </a-entity>
+
+    </a-entity>
+  </a-entity>
+
+  <!-- Mars -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+    <a-entity position="7 0 0">
+      <a-sphere radius="0.3" src="#marsTex"></a-sphere>
+      <a-text value="Mars" position="0 0.6 0" align="center"
+        color="#fff" look-at="#cam"></a-text>
+    </a-entity>
+  </a-entity>
+
+  <!-- Jupiter -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 14000; easing: linear">
+    <a-entity position="9.5 0 0">
+      <a-sphere radius="0.9" src="#jupiterTex"></a-sphere>
+      <a-text value="Jupiter" position="0 1.3 0" align="center"
+        color="#fff" look-at="#cam"></a-text>
+    </a-entity>
+  </a-entity>
+
+  <!-- Saturn -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 18000; easing: linear">
+    <a-entity position="12 0 0">
+      <a-sphere radius="0.8" src="#saturnTex"></a-sphere>
+      <a-ring radius-inner="0.95" radius-outer="1.4" rotation="90 0 0"
+        material="color:#d2c08b; opacity:0.6; shader:flat; side:double"></a-ring>
+      <a-text value="Saturn" position="0 1.2 0" align="center"
+        color="#fff" look-at="#cam"></a-text>
+    </a-entity>
+  </a-entity>
+
+  <!-- Uranus -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 22000; easing: linear">
+    <a-entity position="14.5 0 0" rotation="0 0 98">
+      <a-sphere radius="0.6" src="#uranusTex"></a-sphere>
+      <a-text value="Uranus" position="0 1 0" align="center"
+        color="#fff" look-at="#cam"></a-text>
+    </a-entity>
+  </a-entity>
+
+  <!-- Neptune -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 26000; easing: linear">
+    <a-entity position="17 0 0">
+      <a-sphere radius="0.6" src="#neptuneTex"></a-sphere>
+      <a-text value="Neptune" position="0 1 0" align="center"
+        color="#fff" look-at="#cam"></a-text>
+    </a-entity>
+  </a-entity>
+
+  <!-- Camera -->
+  <a-camera id="cam" position="0 6 10"></a-camera>
+
+</a-scene>
+</body>
+</html>
